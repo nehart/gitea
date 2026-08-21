@@ -1,0 +1,22 @@
+{
+  "image": "git.norli.biz:8080/applications/debian:vscode-v13-b1786114144",
+  "runArgs": ["--rm"],
+  "capAdd": ["SYS_ADMIN"],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "breadcrumbs.enabled": false,
+        "plantuml.server": "https://puml.ans.or.at/",
+        "plantuml.render": "PlantUMLServer"
+      }, 
+      "extensions": [
+        "ahmadawais.shades-of-purple",
+        "ezrafree.markdown-preview",
+        "mathematic.vscode-pdf",
+        "jebbs.plantuml",
+        "We0M.markdown-list",
+        "bierner.markdown-checkbox" 
+      ]
+    }
+  }
+}

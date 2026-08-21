@@ -1,0 +1,18 @@
+on: {push: {tags: ['[0-9]*']}}
+
+jobs:
+  build-and-publish:
+    runs-on: "docker"
+    container: "git.norli.biz:8080/applications/docker:latest"
+    steps:
+      - uses: "https://git.norli.biz:8080/GITEA-ACTION-WORKFLOWS/checkout@v4"
+        with:
+          github-server-url: "${{ gitea.server_url }}"
+          repository: "${{ gitea.repository }}"
+          ref: "${{ gitea.ref }}"
+          token: "${{ secrets.GIT_API_KEY }}"
+      - uses: "https://git.norli.biz:8080/gitea-action-workflows/gitea-docker-build-and-push@V2.0.0"
+        with:
+          dockerfile: "./dockerfile"
+          imagename: "gitea-server"
+          imageversion: "v$(cat dockerfile | grep FROM | cut -d ':' -f '2')-b$(date '+%s')"
