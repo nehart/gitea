@@ -17,7 +17,7 @@ services:
   gitea-server-entrypoint:
     hostname: 'gitea-server-entrypoint'
     container_name: '${COMPOSE_PROJECT_NAME}-entrypoint'
-    image: 'coding.as34964.net:8080/docker/gitea-server:${GITEA_VERSION:-latest}'
+    image: 'coding.as34964.net:8080/applications/gitea-server:${GITEA_VERSION:-latest}'
     restart: 'unless-stopped'
     depends_on:
       - 'gitea-server-mariadb'
@@ -114,7 +114,7 @@ services:
   gitea-server-mariadb:
     hostname: 'gitea-server-mariadb'
     container_name: '${COMPOSE_PROJECT_NAME}-mariadb'
-    image: 'coding.as34964.net:8080/docker/mariadb:${MARIADB_VERSION:-latest}'
+    image: 'coding.as34964.net:8080/applications/mariadb:${MARIADB_VERSION:-latest}'
     restart: 'unless-stopped'
     volumes:
       - './mariadb:/var/lib/mysql'
