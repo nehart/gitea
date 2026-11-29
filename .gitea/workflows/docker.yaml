@@ -3,16 +3,19 @@ on: {push: {tags: ['[0-9]*']}}
 jobs:
   build-and-publish:
     runs-on: "docker"
-    container: "git.norli.biz:8080/applications/docker:latest"
+    container: "gitea.as34964.net:8080/applications/docker:latest"
     steps:
-      - uses: "https://git.norli.biz:8080/GITEA-ACTION-WORKFLOWS/checkout@v4"
+      - uses: "https://gitea.as34964.net:8080/scripts/gitea-checkout@V1.0.0"
         with:
-          github-server-url: "${{ gitea.server_url }}"
-          repository: "${{ gitea.repository }}"
-          ref: "${{ gitea.ref }}"
-          token: "${{ secrets.GIT_API_KEY }}"
-      - uses: "https://git.norli.biz:8080/gitea-action-workflows/gitea-docker-build-and-push@V2.0.0"
+          gitea-url: "${{ gitea.server_url }}"
+          gitea-repository: "${{ gitea.repository }}"
+          gitea-ref: "${{ gitea.ref }}"
+          gitea-token: "${{ secrets.GIT_API_KEY }}"
+      - uses: "https://gitea.as34964.net:8080/scripts/gitea-docker@V2.0.0"
         with:
+          registry: "${{ gitea.server_url }}"
+          username: "${{ gitea.repository_owner }}"
+          password: "${{ secrets.GIT_API_KEY }}"
           dockerfile: "./dockerfile"
           imagename: "gitea-server"
           imageversion: "v$(cat dockerfile | grep FROM | cut -d ':' -f '2')-b$(date '+%s')"
