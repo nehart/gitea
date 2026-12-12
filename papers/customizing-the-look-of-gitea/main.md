@@ -58,8 +58,10 @@ GITEA__repository_0X2E_mimetype_mapping___0X2E_scss=text/css
 
 ## REFERENCES
 
-* https://docs.gitea.com/administration/customizing-gitea/
+* https://docs.gitea.com/administration/customizing-gitea
 * https://gitea.com/gitea/awesome-gitea#themes
 * https://github.com/go-gitea/gitea/tree/release/v1.24/web_src/css/themes
 * https://github.com/sIspravnikov/gitea-lightblue
 * https://github.com/catppuccin/gitea
+* https://stackoverflow.com/questions/7780550
+* https://docs.gitea.com/administration/config-cheat-sheet
