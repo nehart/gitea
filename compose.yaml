@@ -93,6 +93,13 @@ services:
       - 'GITEA__ui__THEMES=${GITEA_THEMES_ENABLED:-gitea-light,gitea-dark}'
       # install lock @app.ini
       - 'GITEA__security__INSTALL_LOCK=true'
+      # sanitizer rules in order to not override classes by gitea
+      - 'GITEA__markup_0X2E_sanitizer_0X2E_divclass__ELEMENT=div'
+      - 'GITEA__markup_0X2E_sanitizer_0X2E_divclass__ALLOW_ATTR=class'
+      # serve there raw repository files with their actual mime type instead of text/plain
+      - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_css=text/css'
+      - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_scss=text/css'
+      - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_less=text/css'
     labels:
       # ENABLE TRAEFIK
       - 'traefik.enable=${TRAEFIK_ENABLE:-false}'

@@ -1,0 +1,47 @@
+######################################################################################
+# GITEA-RUNNER #######################################################################
+######################################################################################
+
+#
+# AUTHOR(S) ...
+#
+#  > Norbert EHART (norbert@ehart.net)
+#
+
+#
+# REFERENCES
+#
+#   > https://github.com/vegardit/docker-gitea-act-runner
+#
+
+######################################################################################
+# BASE IMAGE (https://hub.docker.com/r/gitea/act_runner/tags) ########################
+######################################################################################
+
+#
+# The GITEA-RUNNER image with DinD (Docker in Docker) support is used as the base image
+# for this Dockerfile. This image is specifically designed to run GITEA-ACTIONS workflows
+# that require Docker capabilities.
+#
+# Docker-in-Docker (DinD) is the practice of running a Docker daemon inside a Docker
+# container. This allows you to build, run, and manage containers from within another
+# container, rather than relying on the host machine's Docker daemon.
+#
+# Normally, when you run Docker, the Docker client talks to the Docker daemon (dockerd)
+# running on your host operating system. With DinD, the container itself runs its own
+# isolated dockerd service. The Docker client inside that container communicates with
+# this internal daemon to spin up nested containers. To achieve this, the outer container
+# must be run with the --privileged flag so it has the necessary Linux capabilities to
+# manage cgroups and namespaces required by the nested Docker daemon. Because the inner
+# Docker daemon is running inside the container, it does not have access to the host's
+# Docker socket (/var/run/docker.sock) and instead manages its own set of containers and
+# images within the DinD environment. This provides better isolation for CI/CD workflows
+# that require Docker, as each workflow can run in its own DinD container without affecting
+# the host's Docker environment or other workflows.
+#
+
+FROM docker.io/gitea/act_runner:0.2.13-dind
+
+######################################################################################
+# END ################################################################################
+######################################################################################

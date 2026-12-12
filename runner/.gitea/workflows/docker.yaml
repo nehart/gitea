@@ -1,0 +1,21 @@
+on: {push: {tags: ['[0-9]*']}}
+
+jobs:
+  build-and-publish:
+    runs-on: "docker"
+    container: "gitea.as34964.net:8080/applications/docker:latest"
+    steps:
+      - uses: "https://gitea.as34964.net:8080/scripts/gitea-checkout@V1.0.0"
+        with:
+          gitea-url: "${{ gitea.server_url }}"
+          gitea-repository: "${{ gitea.repository }}"
+          gitea-ref: "${{ gitea.ref }}"
+          gitea-token: "${{ secrets.GIT_API_KEY }}"
+      - uses: "https://gitea.as34964.net:8080/scripts/gitea-docker@V2.0.0"
+        with:
+          registry: "${{ gitea.server_url }}"
+          username: "${{ gitea.repository_owner }}"
+          password: "${{ secrets.GIT_API_KEY }}"
+          dockerfile: "./dockerfile"
+          imagename: "gitea-runner"
+          imageversion: "V$(cat ./dockerfile | grep FROM | cut -d ':' -f '2' | cut -d '-' -f '1')-B$(date '+%s')"

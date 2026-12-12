@@ -1,0 +1,67 @@
+######################################################################################
+# GITEA-RUNNER #######################################################################
+######################################################################################
+
+#
+# this container must run in privileged mode, because it needs to run DOCKER-IN-DOCKER (DinD)
+# along with GITEA-RUNNER, in order to execute the CI/CD jobs in isolated containers within
+# the GITEA-RUNNER container itself. Therefore, the GITEA-RUNNER container does not need to
+# mount the DOCKER socket of the host.
+#
+
+#
+# the name 'garn' is an acronym for 'gitea-runner-node', and is used as a suffix for the container name to
+#
+
+#
+# AUTHOR(S)
+#
+#   >
+#   > NORBERT EHART (NORBERT@EHART.NET)
+#   >
+#
+
+#
+# REFERENCES
+#
+#   > https://github.com/vegardit/docker-gitea-act-runner
+#   > https://docs.gitea.com/usage/actions/act-runner
+#
+
+######################################################################################
+# SERVICES ###########################################################################
+######################################################################################
+
+services:
+
+  gitea-runner:
+    hostname: '${COMPOSE_PROJECT_NAME}-grn'
+    container_name: '${COMPOSE_PROJECT_NAME}-grn'
+    image: 'gitea.as34964.net:8080/applications/gitea-runner:${GITEA_RUNNER_VERSION:-latest}'
+    restart: 'unless-stopped'
+    privileged: true
+    env_file:
+      - path: '.env'
+        required: true
+    volumes:
+      - './config:/data'
+      - './docker:/var/lib/docker'
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: '10s'
+      timeout: '10s'
+      retries: '5'
+      start_period: '30s'
+
+######################################################################################
+# NETWORKS ###########################################################################
+######################################################################################
+
+networks:
+
+  default:
+    enable_ipv6: true
+
+######################################################################################
+# END ################################################################################
+######################################################################################
