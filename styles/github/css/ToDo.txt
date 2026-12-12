@@ -35,3 +35,11 @@ left/right spacing in markdown rendering
 fit content on nav menu issues and pull requests
 
 #################################################################################################
+
+It could add theme meta information into the custom theme CSS file to provide more information about the theme.
+
+gitea-theme-meta-info {
+  --theme-display-name: "My Awesome Theme"; /* this theme will be display as "My Awesome Theme" on the UI */
+}
+
+#################################################################################################
