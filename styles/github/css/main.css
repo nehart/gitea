@@ -1,0 +1,8 @@
+/* original theme (https://github.com/lutinglt/gitea-github-theme) */
+@import url("./lutinglt.css");
+
+/* ui customizations */
+@import url("./ui.css");
+
+/* markdown customizations */
+@import url("./markdown.css");

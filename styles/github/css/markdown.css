@@ -1,0 +1,27 @@
+/* remove frontmatter from markdown files */
+
+.markup details.frontmatter-content {
+  display: none;
+}
+
+/* remove class 'titlepage' from markdown files which is used for the title page when PDF files are generated */
+
+.markup .titlepage {
+    display: none;
+}
+
+/* remove anchor links from markdown files */
+
+.markup .anchor {
+    display: none;
+}
+
+/* adjust the margin&padding of the markdown window if h1 is not the first element but the first of its type */
+
+.file-view.markup {
+    padding: 1em 0.4em;
+}
+
+.markup>h1:first-of-type {
+    margin-top: 0em !important;
+}

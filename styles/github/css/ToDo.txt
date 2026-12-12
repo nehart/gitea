@@ -1,0 +1,37 @@
+#################################################################################################
+
+labels (don't display)
+
+.flex-item-main>.label-list .ui.label, #repo-topics .ui.label.repo-topic {
+    display: none;
+}
+
+#################################################################################################
+
+don't display last update
+
+.page-content.organization.profile>.ui.container>.ui.stackable>.ui.eleven>.flex-list:not(#activity-feed)>.flex-item>.flex-item-main>.flex-item-body:last-child, .page-content.user.profile>.ui.container>.ui.stackable>.ui.twelve>.flex-list:not(#activity-feed)>.flex-item>.flex-item-main>.flex-item-body:last-child, .page-content.explore.repositories>.ui.container>.flex-list:not(#activity-feed)>.flex-item>.flex-item-main>.flex-item-body:last-child {
+    display: none;
+}
+
+#################################################################################################
+
+spacing in tables in tables
+
+.markdown table>tbody>tr>td>table {
+    margin: 12px;
+}
+
+#################################################################################################
+
+left/right spacing in markdown rendering
+
+.flex-container-nav {
+    height: fit-content;
+}
+
+#################################################################################################
+
+fit content on nav menu issues and pull requests
+
+#################################################################################################
