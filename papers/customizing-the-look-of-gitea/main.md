@@ -6,7 +6,8 @@ export_on_save:
 <!-- @import "style.less"; -->
 
 <div class="titlepage">
-	<div class="title">CUSTOMIZING THE LOOK <br> OF GITEA</div>
+	<div class="title">GITEA</div>
+  <div class="subtitle">CUSTOMIZING THE LOOK</div>
   <div class="image"><img src="./cover.png"/></div>
 	<div class="meta">Norbert EHART (norbert@ehart.net)</div>
   <div class="meta">12.12.2006</div>
