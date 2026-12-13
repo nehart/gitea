@@ -59,21 +59,7 @@ gitea admin user create \
 exit
 ```
 
-Now, you can access the ***GITEA*** service via your web browser at the ***URL*** which you have configured in the `.env` file.
-
-## UPGRADE
-
-In order to upgrade the ***GITEA*** service, you need to change the `GITEA_VERSION` variable in the `.env` file to the desired version and then execute the following command to recreate the container. It is recommended to check the `environment.conf` file in the repository for any new environment variables that may have been added in the new version.
-
-```
-docker compose up --detach --force-recreate
-```
-
-It is sometimes possible that the `compose.yaml` file has changed in the new version. In this case, you need to download the new `compose.yaml` file and then recreate the container.
-
-```
-curl --url 'https://coding.ans.or.at:8080/docker/gitea-server/raw/branch/main/compose.yaml' > 'compose.yaml'
-```
+Now, you can access the ***GITEA*** service via your web browser at the ***URL*** which you have configured in the `.env` file. The upgrade proceedure is exactly the same as the installation proceedure, except that you don't need to modify the `.env` file, unless there are new variables in the new version. It is recommended to check the `example.conf` file for any new environment variables that may have been added in the new version.
 
 ## LDAP
 
