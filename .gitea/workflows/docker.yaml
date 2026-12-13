@@ -16,6 +16,6 @@ jobs:
           registry: "${{ gitea.server_url }}"
           username: "${{ gitea.repository_owner }}"
           password: "${{ secrets.GIT_API_KEY }}"
-          dockerfile: "./dockerfile"
+          dockerfile: "./docker/dockerfile"
           imagename: "gitea-server"
-          imageversion: "v$(cat dockerfile | grep FROM | cut -d ':' -f '2')-b$(date '+%s')"
+          imageversion: "v$(cat ./docker/dockerfile | grep FROM | cut -d ':' -f '2').$(date '+%s')"
