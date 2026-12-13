@@ -8,21 +8,17 @@
 #  > Norbert EHART (norbert@ehart.net)
 #
 
-######################################################################################
-# SERVICES ###########################################################################
-######################################################################################
+networks:
+  default: { enable_ipv6: true }
 
 services:
-
   gitea-server-entrypoint:
     hostname: 'gitea-server-entrypoint'
     container_name: '${COMPOSE_PROJECT_NAME}-entrypoint'
-    image: 'gitea.as34964.net:8080/applications/gitea-server:${GITEA_VERSION:-latest}'
+    image: 'docker.io/gitea/gitea:1.24.6'
     restart: 'unless-stopped'
-    depends_on:
-      - 'gitea-server-mariadb'
-    volumes:
-      - './:/data'
+    depends_on: ['gitea-server-mariadb']
+    volumes: ['./:/data']
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3080/"]
       interval: '10s'
@@ -117,14 +113,12 @@ services:
       - 'traefik.tcp.routers.${COMPOSE_PROJECT_NAME}-ssh.rule=HostSNI(`${TRAEFIK_SSH_DOMAIN:-*}`)'
       - 'traefik.tcp.routers.${COMPOSE_PROJECT_NAME}-ssh.entrypoints=${TRAEFIK_SSH_ENTRYPOINTS:-ssh}'
       - 'traefik.tcp.routers.${COMPOSE_PROJECT_NAME}-ssh.service=${COMPOSE_PROJECT_NAME}-ssh@docker'
-
   gitea-server-mariadb:
     hostname: 'gitea-server-mariadb'
     container_name: '${COMPOSE_PROJECT_NAME}-mariadb'
-    image: 'gitea.as34964.net:8080/applications/mariadb:${MARIADB_VERSION:-latest}'
+    image: 'docker.io/mariadb:12.3.2'
     restart: 'unless-stopped'
-    volumes:
-      - './mariadb:/var/lib/mysql'
+    volumes: ['./mariadb:/var/lib/mysql']
     healthcheck:
       test: [ "CMD", "healthcheck.sh", "--su-mysql", "--connect", "--innodb_initialized" ]
       interval: '10s'
@@ -136,16 +130,3 @@ services:
       - 'MYSQL_DATABASE=gitea'
       - 'MYSQL_USER=gitea'
       - 'MYSQL_PASSWORD=${GITEA_DB_USER_PASSWORD:-gitea}'
-
-######################################################################################
-# NETWORKS ###########################################################################
-######################################################################################
-
-networks:
-
-  default:
-    enable_ipv6: true
-
-######################################################################################
-# END ################################################################################
-######################################################################################
