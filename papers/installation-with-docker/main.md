@@ -17,7 +17,7 @@ mkdir -p /usr/local/src/gitea; cd $_
 Then, you can download the necessary files for the installation.
 
 ```
-curl -fsSL https://github.com/nehart/gitea/archive/refs/heads/main.tar.gz | tar -xz --strip-components=2 -C . 'gitea-main/configuration'
+curl -fsSL https://github.com/nehart/gitea/archive/refs/heads/main.tar.gz | tar -xz --strip-components=2 gitea-main/configuration
 ```
 
 Next, you need to create the `.env` file from the `example.conf` file and modify it according to your needs. The file is proberly commented, so you can easily understand what each variable does. It is not intended that the `compose.yaml` file is modified under any circumstances.
