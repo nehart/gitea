@@ -49,7 +49,7 @@ services:
       - 'GITEA__server__SSH_LISTEN_PORT=3022'
       - 'GITEA__server__LFS_START_SERVER=true'
       - 'GITEA__lfs__PATH=/data/gitea/lfs'
-      - 'GITEA__server__OFFLINE_MODE=true'
+      - 'GITEA__server__OFFLINE_MODE=false'
       - 'GITEA__server__LANDING_PAGE=explore'
       # security configuration @app.ini
       - 'GITEA__security__PASSWORD_HASH_ALGO=pbkdf2'
@@ -99,6 +99,8 @@ services:
       # enable gravatar
       - 'GITEA__picture__DISABLE_GRAVATAR=false'
       - 'GITEA__picture__GRAVATAR_SOURCE=gravatar'
+      # disable checks for new releases
+      - 'GITEA__cron_0X2E_update_checker__ENABLED=false'
     labels:
       # ENABLE TRAEFIK
       - 'traefik.enable=${TRAEFIK_ENABLE:-false}'
