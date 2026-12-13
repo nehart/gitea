@@ -1,44 +1,30 @@
-```mermaid
-flowchart TB
-  TITLE(["&nbsp;&nbsp;&nbsp;THE&nbsp;INSTALLATION&nbsp;OF&nbsp;GITEA&nbsp;&nbsp;&nbsp;"])
-
-classDef title fill:#e6e6e6,stroke:#b3b3b3,stroke-width:4px,font-size:52px,font-weight:bold;
-class TITLE title;
-```
-
-<div style="page-break-after: always;"></div>
-
 ## AUTHOR AND LICENSING
 
 This document was written by Norbert EHART (norbert@ehart.net) in 2026 and is licensed under the CC-BY license.
 
-<div style="page-break-after: always;"></div>
-
 ## INTRODUCTION
 
-***GITEA*** is a self-hosted git service written in go and the fastest way of setting up a self-hosted development service, including git hosting, code management, code review, package registry, ***CI/CD***, and more. This tutorial will guide you through the installation of GITEA with ***DOCKER*** and ***TRAEFIK*** on a ***DEBIAN*** server with the image provided from [coding.ans.or.at](https://coding.ans.or.at:8080/docker/-/packages/container/gitea-server). The ***TRAEFIK*** service can be configured completely via environment variables through the `.env` file. It is expected that every command in this tutorial is executed as a user with root privileges.
-
-<div style="page-break-after: always;"></div>
+***GITEA*** is a self-hosted git service written in go and the fastest way of setting up a self-hosted development service, including git hosting, code management, code review, package registry, ***CI/CD***, and more. This tutorial will guide you through the installation of ***GITEA*** with ***DOCKER*** and ***TRAEFIK*** on a ***DEBIAN*** server. The ***TRAEFIK*** service can be configured completely via environment variables through the `.env` file. It is expected that every command in this tutorial is executed as a user with root privileges.
 
 ## INSTALLATION
 
 First, you need to create a directory for the ***GITEA*** installation. 
 
 ```
-mkdir -p /opt/gitea; cd /opt/gitea
+mkdir -p /usr/local/src/gitea; cd $_
 ```
 
-Then, you can download the `compose.yaml` and the `.env` file. The `compose.yaml` file contains the configuration for the ***GITEA*** service, while the `.env` file contains environment variables that are used to configure the container.
+Then, you can download the necessary files for the installation.
 
 ```
-curl --url 'https://coding.ans.or.at:8080/docker/gitea-server/raw/branch/main/compose.yaml' > 'compose.yaml'
+curl -fsSL https://github.com/nehart/gitea/archive/refs/heads/main.tar.gz | tar -xz --strip-components=2 -C . 'gitea-main/configuration'
 ```
 
-```
-curl --url 'https://coding.ans.or.at:8080/docker/gitea-server/raw/branch/main/environment.conf' > '.env'
-```
+Next, you need to create the `.env` file from the `example.conf` file and modify it according to your needs. The file is proberly commented, so you can easily understand what each variable does. It is not intended that the `compose.yaml` file is modified under any circumstances.
 
-Next, you need to edit the `.env` file to configure the environment variables for the ***GITEA*** service. The file is proberly commented, so you can easily understand what each variable does. It is not intended that the `compose.yaml` file is modified under any circumstances.
+```
+cp example.conf .env
+```
 
 ```
 vi .env
@@ -75,8 +61,6 @@ exit
 
 Now, you can access the ***GITEA*** service via your web browser at the ***URL*** which you have configured in the `.env` file.
 
-<div style="page-break-after: always;"></div>
-
 ## UPGRADE
 
 In order to upgrade the ***GITEA*** service, you need to change the `GITEA_VERSION` variable in the `.env` file to the desired version and then execute the following command to recreate the container. It is recommended to check the `environment.conf` file in the repository for any new environment variables that may have been added in the new version.
@@ -90,8 +74,6 @@ It is sometimes possible that the `compose.yaml` file has changed in the new ver
 ```
 curl --url 'https://coding.ans.or.at:8080/docker/gitea-server/raw/branch/main/compose.yaml' > 'compose.yaml'
 ```
-
-<div style="page-break-after: always;"></div>
 
 ## LDAP
 
@@ -127,8 +109,6 @@ exit
 ```
 
 Now, you can access the ***GITEA*** web interface with your ***LDAP*** credentials.
-
-<div style="page-break-after: always;"></div>
 
 ## REFERENCES
 
