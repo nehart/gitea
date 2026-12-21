@@ -96,6 +96,8 @@ services:
       - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_css=text/css'
       - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_scss=text/css'
       - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_less=text/css'
+      - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_html=text/html'
+      - 'GITEA__repository_0X2E_mimetype_mapping___0X2E_htm=text/html'
       # enable gravatar
       - 'GITEA__picture__DISABLE_GRAVATAR=false'
       - 'GITEA__picture__GRAVATAR_SOURCE=gravatar'
